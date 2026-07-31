@@ -35,7 +35,7 @@
       margin-top:-100px;
     }
     .img2 {
-      width: 200px;
+      width: 48.9vw;
       border-radius: 15px;
       margin-left: 15px;
       margin-top: -30px;
@@ -87,7 +87,17 @@
       text-shadow: 0px 0px 10px black,0px 0px 10px black;
       cursor: pointer;
     }
-    .butAd {
+    /* زر إضافة مشتركين أصبح دائماً مستقلاً وظاهراً */
+    #addPee {
+      position: relative;
+      width: 95%;
+      margin: 15px auto 0 auto;
+      display: block;
+      top: 0;
+      right: 0;
+    }
+    /* زر تغيير الباسورد فقط الذي ينضغط ويختفي */
+    .butAd.two {
       width: 95%;
       position: relative;
       top: 0;
@@ -287,7 +297,7 @@
       background-color: #fff;
     }
     
-    /* ستايل زر الفلترة بالأيام المضيء بجانب الانبوت */
+    /* ستايل زر التبديل الأزرق المضيء بجانب الانبوت */
     .day-toggle-btn {
       width: 45px;
       height: 45px;
@@ -317,6 +327,7 @@
       margin-bottom: 15px;
       flex-wrap: wrap;
       direction: rtl;
+      align-items: center;
     }
     .filter-tab {
       padding: 6px 12px;
@@ -331,19 +342,19 @@
     }
     #pAd {
       padding: 6px 12px;
-      background: #555;
-      color: white;
-      border: 1px solid #777;
+      background: #333;
+      color: var(--mainColorBorder);
+      border: 1px solid var(--mainColorBorder);
       border-radius: 6px;
-      cursor: pointer;
-      font-size: 25px;
+      font-size: 18px;
       font-weight: bold;
-      transition: all 0.2s;
+      margin: 0;
     }
     .filter-tab.active-tab {
       background: var(--mainColorBorder);
       border-color: var(--mainColorBorder);
       box-shadow: 0 0 5px var(--mainColorBorder);
+      color: black;
     }
     
     .filter-tab.color-customizer-btn {
@@ -354,6 +365,7 @@
       background: #2980b9 !important;
       border-color: #3498db !important;
       box-shadow: 0 0 15px #3498db !important;
+      color: white !important;
     }
     @keyframes pulseGlow {
       from { box-shadow: 0 0 4px #3498db; }
@@ -552,6 +564,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 7px;
+      cursor: pointer;
     }
     .selector-mine p {
       text-shadow: 0px 0px 9px white;
@@ -610,6 +623,16 @@
       justify-content:center; 
       align-items:center; 
     }
+    #peeInp-div{
+      margin-top:60px;
+    }
+    .counterenr-div-pepol{
+      margin-top: 80px!important;
+    }
+    .day-toggle-btn{
+      position: relative;
+      z-index: 555555555;
+    }
     </style>
   </head>
   <body id="site-body">
@@ -645,7 +668,9 @@
         <div class="p">
           TIGER GYM
         </div>
+        <!-- زر إضافة مشتركين موجود دائمًا ولا يتأثر بالزر الأزرق -->
         <button id="addPee" class="butAd" type="button">اضافة مشتركين</button>
+        <!-- زر تغيير الباسورد هو المخفي ويتحكم به المفتاح الأزرق -->
         <button id="showPas" class="butAd two" type="button">تغيير رمز الامان</button>
         <button style="display:none; visibility: hidden;" id="controlBtn" class="butAd three" type="button">ازرار التحكم</button>
         <span style="display:none; " class="oneS"><span class="twoS"></span></span>
@@ -665,12 +690,13 @@
         </div>
         <div class="filter-tabs-container">
           <button class="filter-tab active-tab" data-filter="all">الكل</button>
+          <button class="filter-tab" data-filter="active">غير منتهي 🟢</button>
           <button class="filter-tab" data-filter="expired">منتهي ❌</button>
           <button class="filter-tab" data-filter="warning">اقل من 5 ايام ⚠️</button>
           <button class="filter-tab" data-filter="unpaid">غير مدفوع 💰</button>
           <button class="filter-tab" data-filter="paused">الموقوفين مؤقتاً ⏸️</button>
           <button class="filter-tab color-customizer-btn" style="display:none;" id="customizerToggleBtn">🎨 تخصيص الألوان</button>
-          <p id="pAd"></p>
+          <p id="pAd">0</p>
         </div>
 
         <div id="membersContainer"></div>
@@ -811,25 +837,23 @@
     let myMinesSelector = document.querySelector(".selector-mine");
     let myOneSs = document.querySelector(".oneSs");
     let myTwoSs = document.querySelector(".twoSs");
-    let myButAd = document.querySelectorAll(".butAd");
+    let myShowPas = document.getElementById("showPas");
     let isSpanOpen = false;
-    myMinesSelector.addEventListener("click",function(){
+
+    // الزر الأزرق الآن يتحكم فقط في زر "تغيير رمز الأمان"
+    myMinesSelector.addEventListener("click", function(){
       if(isSpanOpen === false){
         isSpanOpen = true;
         myOneSs.style.backgroundColor = "rgb(60 120 230)";
         myTwoSs.style.transform = "translateX(38px)";
         myTwoSs.style.backgroundColor = "white";
-        myButAd.forEach(function(ele){
-          ele.style.display = "block";
-        });
-      }else {
+        myShowPas.style.display = "block";
+      } else {
         isSpanOpen = false;
         myOneSs.style.backgroundColor = "rgb(30 30 30)";
         myTwoSs.style.transform = "translateX(0.01px)";
         myTwoSs.style.backgroundColor = "#ddd";
-        myButAd.forEach(function(ele){
-          ele.style.display = "none";
-        });
+        myShowPas.style.display = "none";
       }
     });
     
@@ -884,7 +908,7 @@
           }, 555);
         }
       }else {
-        myNoPas.innerHTML = "لا يقل عن 4   ارقام";
+        myNoPas.innerHTML = "لا يقل عن 4 ارقام";
         myNoPas.className = "istrue";
       }
     });
@@ -918,8 +942,8 @@
     let currentCustomTargetType = null; 
     let currentCustomTargetId = null; 
     
-    // متغير حالة البحث الذكي بالأيام
     let isSmartDaySearchMode = false;
+    let isEndDateInputMode = false; // متغير للتحكم في نمط إدخال التاريخ بالإنهاء المباشر
 
     window.gymMembers = JSON.parse(localStorage.getItem("gym_members")) || [];
     window.gymCustomThemes = JSON.parse(localStorage.getItem("gym_custom_themes")) || { cardThemes: {}, globalElements: {} };
@@ -945,7 +969,6 @@
     let btnCloseCustomizerModal = document.getElementById("btnCloseCustomizerModal");
     let customizerTargetName = document.getElementById("customizerTargetName");
 
-    // تشغيل وإلغاء وضع البحث الذكي بالأيام
     dayToggleBtn.addEventListener("click", function() {
       isSmartDaySearchMode = !isSmartDaySearchMode;
       smartSearchInp.value = ""; 
@@ -959,7 +982,6 @@
       window.renderMembers();
     });
 
-    // فلترة المدخلات لايف لمنع الحروف تماماً لو الزرار الأزرق منور
     smartSearchInp.addEventListener("input", function(e) {
       if (isSmartDaySearchMode) {
         let cleanValue = smartSearchInp.value.replace(/[^0-9><=!]/g, '');
@@ -1059,6 +1081,8 @@
       let filteredList = window.gymMembers.filter(function(member) {
         let daysLeft = getDaysLeft(member.expiryDate);
         let isUnpaid = (parseFloat(member.amountRemaining) || 0) > 0;
+        
+        if (currentFilter === "active") return daysLeft > 0 && !member.isPaused; // فلترة غير منتهي
         if (currentFilter === "expired") return daysLeft <= 0 && !member.isPaused;
         if (currentFilter === "warning") return daysLeft > 0 && daysLeft <= 5 && !member.isPaused;
         if (currentFilter === "unpaid") return isUnpaid;
@@ -1068,7 +1092,6 @@
 
       if (searchValue !== "") {
         if (isSmartDaySearchMode) {
-          // دالة ذكية لتفسير الرموز الرياضية والأرقام المدخلة من الكابتن
           let match = searchValue.match(/^([><=!]*)\s*(-?\d+)/);
           if (match) {
             let operator = match[1]; 
@@ -1082,12 +1105,10 @@
               if (operator === ">=") return actualDaysLeft >= targetDays;
               if (operator === "<=") return actualDaysLeft <= targetDays;
               if (operator === "!=") return actualDaysLeft !== targetDays;
-              // لو كتب رقم مباشر أو كتب = ورقم
               return actualDaysLeft === targetDays;
             });
           }
         } else {
-          // البحث بالاسم الافتراضي العادي
           let lowerSearch = searchValue.toLowerCase();
           let startsWithSearch = [];
           let containsSearch = [];
@@ -1100,9 +1121,10 @@
         }
       }
       
+      document.getElementById("pAd").innerText = filteredList.length;
+
       if(filteredList.length === 0) {
-        document.getElementById("pAd").innerHTML = filteredList.length;
-        container.innerHTML = `<p style="text-align:center; color:black; font-size:18px; margin-top:20px;">مفيش نتايج مطابقة للعرض حالياً</p>`;
+        container.innerHTML = `<p style="text-align:center; color:white; font-size:18px; margin-top:20px;">مفيش نتايج مطابقة للعرض حالياً</p>`;
         return;
       }
 
@@ -1306,7 +1328,6 @@
         }
         container.append(card);
       });
-      document.getElementById("pAd").innerHTML = filteredList.length;
     };
 
     pickerBg.addEventListener("input", function() {
@@ -1357,7 +1378,7 @@
 
     btnApplyDefaultToCard.addEventListener("click", function() {
       if (!currentCustomTargetId) return;
-      if (currentCustomTargetType === 'card') {
+                if (currentCustomTargetType === 'card') {
         if (window.gymCustomThemes.cardThemes[currentCustomTargetId]) {
           delete window.gymCustomThemes.cardThemes[currentCustomTargetId];
           window.renderMembers();
@@ -1372,7 +1393,7 @@
         }
       }
       customizerModal.style.display = "none";
-         window.syncThemeColors(window.gymCustomThemes);
+      window.syncThemeColors(window.gymCustomThemes);
     });
 
     btnCloseCustomizerModal.addEventListener("click", function() {
@@ -1416,6 +1437,7 @@
       }else { myDivPas.classList.toggle("block"); }
     });
     
+    // إضافة إمكانية التبديل بين كتابة الأيام أو اختيار تاريخ الانتهاء بواسطة الزر الأزرق
     myAddPee.addEventListener("click", function(){
       if(ispee === false){
         ispee = true;
@@ -1430,8 +1452,12 @@
             <input class="inpAddData" id="inpAddData" type="date">
           </div>
           <div class="form-group">
-            <label for="inpAddfenData"><= مدة الاشتراك</label>
-            <input class="inpAddfenData" id="inpAddfenData" type="number" value="30">
+            <label id="durationLabel" for="inpAddfenData"><= مدة الاشتراك</label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input class="inpAddfenData" id="inpAddfenData" type="number" value="30">
+              <input class="inpAddfenData" id="inpAddEndDate" type="date" style="display:none;">
+              <button type="button" class="day-toggle-btn" id="modeToggleBtn" title="التبديل بين كتابة الأيام وتحديد تاريخ الانتهاء" style="width:38px; height:38px; font-size:14px; margin-bottom:15px; border-width:1.5px;">📅</button>
+            </div>
           </div>
           <div class="money-inputs-group">
             <input type="number" id="amountPaidInp" placeholder="واصل">
@@ -1440,15 +1466,49 @@
           <button class="addBut" id="submitMemberBtn" type="button">انشاء اشتراك!</button>
         `;
         document.getElementById("inpAddData").value = new Date().toISOString().split('T')[0];
+
+        // ضبط افتراضي لتاريخ الانتهاء
+        let defaultEndDate = new Date();
+        defaultEndDate.setDate(defaultEndDate.getDate() + 30);
+        document.getElementById("inpAddEndDate").value = defaultEndDate.toISOString().split('T')[0];
+
+        // ميزَة الزر الأزرق المضيء لتبديل طريقة اختيار تاريخ الانتهاء
+        let modeToggleBtn = document.getElementById("modeToggleBtn");
+        let daysInp = document.getElementById("inpAddfenData");
+        let endDateInp = document.getElementById("inpAddEndDate");
+        let durationLabel = document.getElementById("durationLabel");
+
+        modeToggleBtn.addEventListener("click", function() {
+          isEndDateInputMode = !isEndDateInputMode;
+          if (isEndDateInputMode) {
+            modeToggleBtn.classList.add("active-day-mode");
+            daysInp.style.display = "none";
+            endDateInp.style.display = "block";
+            durationLabel.innerText = "<= تاريخ الانتهاء";
+          } else {
+            modeToggleBtn.classList.remove("active-day-mode");
+            daysInp.style.display = "block";
+            endDateInp.style.display = "none";
+            durationLabel.innerText = "<= مدة الاشتراك";
+          }
+        });
+
         document.getElementById("submitMemberBtn").addEventListener("click", function() {
           let nameInp = document.getElementById("inpAddPee");
           let dateInp = document.getElementById("inpAddData");
-          let daysInp = document.getElementById("inpAddfenData");
           let paidInp = document.getElementById("amountPaidInp");
           let remainingInp = document.getElementById("amountRemainingInp");
 
           if(nameInp.value.trim() === "") { alert("يا فنان أدخل اسم المشترك أولاً!"); return; }
-          let expiry = calculateExpiryDate(dateInp.value, daysInp.value || 30);
+          
+          let expiry = "";
+          if (isEndDateInputMode) {
+            expiry = endDateInp.value;
+            if(!expiry) { alert("من فضلك حدد تاريخ الانتهاء!"); return; }
+          } else {
+            expiry = calculateExpiryDate(dateInp.value, daysInp.value || 30);
+          }
+
           let remainValue = remainingInp.value.trim() || "0";
 
           let newMember = {
