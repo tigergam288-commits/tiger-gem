@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة اشتراك - TIGER GYM</title>
+  <link rel="stylesheet" href="css/Normalize.css" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <style>
+    :root {
+      --bg: #0d0d10;
+      --card: #16161c;
+      --gold: #f5c518;
+      --border: #d4a62a;
+      --text: #f4f4f6;
+      --muted: #a0a0aa;
+      --ok: #22a06b;
+      --warn: #d99b06;
+      --bad: #cf3b3b;
+      --paused: #6d7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: "CairoPlay", "Tajawal", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(245, 197, 24, 0.14), transparent 55%),
+        linear-gradient(rgba(10, 10, 12, 0.92), rgba(10, 10, 12, 0.97)),
+        url("img/bg.png") center / cover no-repeat;
+    }
+
+    .pass-card {
+      width: min(460px, 100%);
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .pass-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid rgba(212, 166, 42, 0.45);
+      background:
+        linear-gradient(90deg, rgba(12, 12, 14, 0.85), rgba(12, 12, 14, 0.65)),
+        url("img/header.jpg") center / cover no-repeat;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: rgba(12, 12, 14, 0.82);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(34, 160, 107, 0.18);
+      color: var(--ok);
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .pass-body { padding: 22px; }
+    .member-name { margin: 0; font-size: 23px; font-weight: 800; }
+    .member-code {
+      margin-top: 6px;
+      font-family: Consolas, monospace;
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 0.6px;
+    }
+
+    .stats-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat {
+      background: #101015;
+      border: 1px solid rgba(212, 166, 42, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat span { display: block; font-size: 12px; color: var(--muted); }
+    .stat strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 800; }
+
+    .qr-wrap {
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .offers-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 166, 42, 0.3);
+    }
+
+    .offers-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .offer-badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 197, 24, 0.14);
+      border: 1px solid rgba(212, 166, 42, 0.45);
+      color: var(--gold);
+    }
+
+    .offers-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .offer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #101015;
+      border: 1px solid rgba(212, 166, 42, 0.22);
+      border-radius: 12px;
+      padding: 10px 13px;
+    }
+
+    .offer-plan {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .offer-prices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: Consolas, monospace;
+    }
+
+    .old-price {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .new-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .contact-box {
+      margin-top: 14px;
+      background: #101015;
+      border: 1px solid rgba(212, 166, 42, 0.35);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      background: #16161c;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .copy-btn, .wa-link {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .copy-btn { background: rgba(245, 197, 24, 0.18); color: var(--gold); }
+    .wa-link {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      padding: 10px;
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .msg-box {
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="pass-card" id="passCard">
+    <div class="pass-header">
+      <div class="brand">TIGER GYM</div>
+      <div class="header-actions">
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+        <div class="status-pill" id="statusPill">...</div>
+      </div>
+    </div>
+
+    <div id="contentArea" class="msg-box">...</div>
+  </main>
+
+  <script src="js/qrcode.min.js"></script>
+  <script>
+    const PASS_CONFIG = {
+      projectId: "tiger-gym-sync",
+      passesCollection: "member_passes",
+      phone: "01275999885",
+      whatsappPhone: "201275999885",
+      offers: [
+        { ar: "1 سنة", en: "1 Year", price: 3900, oldPrice: 6600, tagAr: "وفر 2700", tagEn: "Save 2700" },
+        { ar: "6 شهور", en: "6 Months", price: 2600, oldPrice: 3300, tagAr: "وفر 700", tagEn: "Save 700" },
+        { ar: "3 شهور", en: "3 Months", price: 1200, oldPrice: 1500, tagAr: "وفر 300", tagEn: "Save 300" },
+        { ar: "1 شهر", en: "1 Month", price: 550, oldPrice: null },
+        { ar: "3 أسابيع", en: "3 Weeks", price: 450, oldPrice: null },
+        { ar: "2 أسبوع", en: "2 Weeks", price: 350, oldPrice: null },
+        { ar: "1 أسبوع", en: "1 Week", price: 250, oldPrice: null },
+        { ar: "1 يوم", en: "1 Day", price: 50, oldPrice: null }
+      ]
+    };
+
+    const I18N = {
+      ar: {
+        dir: "rtl", toggle: "EN", loading: "جاري جلب بيانات الاشتراك...",
+        invalid: "غير صالح", invalidMsg: "الرابط لا يحتوي على كود اشتراك صحيح.",
+        notFound: "غير موجود", notFoundMsg: "تعذر العثور على بيانات هذا الاشتراك أو تم حذفه.",
+        start: "تاريخ البداية", end: "تاريخ التجديد", paid: "المدفوع (واصل)", rem: "الباقي",
+        qrCaption: "امسح الكود عند الدخول",
+        offersTitle: "الأسعار والعروض", offerBadge: "InstaPay • عروض سارية",
+        contactLabel: "رقم الجيم / InstaPay للتجديد", copy: "نسخ", copied: "تم النسخ",
+        waBtn: "تواصل وتجديد عبر واتساب",
+        footer: "Hurghada, Central Street • الاشتراكات غير قابلة للاسترداد بعد الحجز",
+        paused: "موقوف مؤقتاً", expired: "منتهي", soon: (d) => `ينتهي خلال ${d} أيام`, active: "ساري",
+        daysLeft: (d) => `باقي ${d} يوم`, expiredAgo: (d) => `منتهي منذ ${d} يوم`
+      },
+      en: {
+        dir: "ltr", toggle: "عربي", loading: "Loading membership pass...",
+        invalid: "Invalid", invalidMsg: "Missing or invalid membership code in URL.",
+        notFound: "Not Found", notFoundMsg: "Membership record was not found or was removed.",
+        start: "Start Date", end: "Renewal Date", paid: "Paid", rem: "Remaining",
+        qrCaption: "Scan this QR code at reception",
+        offersTitle: "Plans & Offers", offerBadge: "InstaPay • Special Deals",
+        contactLabel: "Gym / InstaPay Renewal Number", copy: "Copy", copied: "Copied",
+        waBtn: "Renew via WhatsApp",
+        footer: "Hurghada, Central Street • Subscriptions are non-refundable after booking",
+        paused: "Paused", expired: "Expired", soon: (d) => `Expires in ${d}d`, active: "Active",
+        daysLeft: (d) => `${d} days left`, expiredAgo: (d) => `Expired ${d}d ago`
+      }
+    };
+
+    let lang = "ar";
+    let currentMember = null;
+
+    function getCodeFromUrl() {
+      return (new URLSearchParams(window.location.search).get("code") || "").trim().toUpperCase();
+    }
+
+    function escapeHtml(s = "") {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function computeBadge(m, t) {
+      const today = new Date(new Date().toISOString().slice(0, 10));
+      const end = new Date((m.endDate || "").slice(0, 10));
+      const diff = Math.round((end - today) / 86400000);
+      if (m.isPaused) return { text: t.paused, color: "#6d7280", sub: t.paused };
+      if (diff < 0) return { text: t.expired, color: "#cf3b3b", sub: t.expiredAgo(Math.abs(diff)) };
+      if (diff <= 5) return { text: t.soon(diff), color: "#d99b06", sub: t.daysLeft(diff) };
+      return { text: t.active, color: "#22a06b", sub: t.daysLeft(diff) };
+    }
+
+    async function fetchMember(code) {
+      const url = `https://firestore.googleapis.com/v1/projects/${PASS_CONFIG.projectId}/databases/(default)/documents/${PASS_CONFIG.passesCollection}/${encodeURIComponent(code)}`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const doc = await res.json();
+      const f = doc.fields || {};
+      if (f.isDeleted?.booleanValue) return null;
+      const num = (k) => f[k]?.doubleValue ?? f[k]?.integerValue ?? 0;
+      return {
+        fullName: f.fullName?.stringValue || "",
+        qrCodeValue: f.qrCodeValue?.stringValue || code,
+        startDate: f.startDate?.stringValue || "-",
+        endDate: f.endDate?.stringValue || "-",
+        paidAmount: Number(num("paidAmount")),
+        remainingAmount: Number(num("remainingAmount")),
+        isPaused: !!f.isPaused?.booleanValue
+      };
+    }
+
+    function renderPass() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById("langBtn").textContent = t.toggle;
+
+      const pill = document.getElementById("statusPill");
+      const area = document.getElementById("contentArea");
+      if (!currentMember) return;
+
+      const badge = computeBadge(currentMember, t);
+      pill.textContent = badge.text;
+      pill.style.color = badge.color;
+      pill.style.background = "rgba(12, 12, 14, 0.72)";
+
+      const waText = encodeURIComponent(
+        `TIGER GYM Renewal\nMember: ${currentMember.fullName}\nCode: ${currentMember.qrCodeValue}`
+      );
+
+      area.className = "pass-body";
+      area.innerHTML = `
+        <h1 class="member-name">${escapeHtml(currentMember.fullName)}</h1>
+        <div class="member-code">${escapeHtml(currentMember.qrCodeValue)}</div>
+
+        <div class="stats-grid">
+          <div class="stat"><span>${t.start}</span><strong>${escapeHtml(currentMember.startDate)}</strong></div>
+          <div class="stat"><span>${t.end}</span><strong>${escapeHtml(currentMember.endDate)}</strong></div>
+          <div class="stat"><span>${t.paid}</span><strong style="color:#22a06b">${currentMember.paidAmount} EGP</strong></div>
+          <div class="stat"><span>${t.rem}</span><strong style="color:${currentMember.remainingAmount > 0 ? "#d99b06" : "#f4f4f6"}">${currentMember.remainingAmount} EGP</strong></div>
+        </div>
+
+        <div class="qr-wrap"><div id="qrPass"></div></div>
+        <div class="qr-caption">${escapeHtml(badge.sub)} — ${t.qrCaption}</div>
+
+        <section class="offers-box">
+          <h2 class="offers-title">
+            <span>${t.offersTitle}</span>
+            <span class="offer-badge">${t.offerBadge}</span>
+          </h2>
+
+          <div class="offers-list">
+            ${PASS_CONFIG.offers.map((o) => `
+              <div class="offer-row">
+                <div class="offer-plan">
+                  ${lang === "ar" ? o.ar : o.en}
+                  ${o.oldPrice ? `<span class="offer-badge" style="margin-inline-start:6px">${lang === "ar" ? o.tagAr : o.tagEn}</span>` : ""}
+                </div>
+                <div class="offer-prices">
+                  ${o.oldPrice ? `<span class="old-price">${o.oldPrice}</span>` : ""}
+                  <span class="new-price">${o.price} EGP</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="contact-box">
+            <div>${t.contactLabel}:</div>
+            <div class="contact-row">
+              <strong style="font-family:Consolas,monospace;color:var(--gold)">${PASS_CONFIG.phone}</strong>
+              <button class="copy-btn" id="btnCopyPhone" type="button">${t.copy}</button>
+            </div>
+            <a class="wa-link" href="https://wa.me/${PASS_CONFIG.whatsappPhone}?text=${waText}" target="_blank" rel="noopener">${t.waBtn}</a>
+          </div>
+
+          <div class="footer-note">${t.footer}</div>
+        </section>
+      `;
+
+      new QRCode(document.getElementById("qrPass"), {
+        text: currentMember.qrCodeValue,
+        width: 184,
+        height: 184,
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      document.getElementById("btnCopyPhone").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(PASS_CONFIG.phone); } catch {}
+        document.getElementById("btnCopyPhone").textContent = t.copied;
+      });
+    }
+
+    async function initPass() {
+      const t = I18N[lang];
+      const pill = document.getElementById("statusPill");
+      const area = document.getElementById("contentArea");
+      const code = getCodeFromUrl();
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lang = lang === "ar" ? "en" : "ar";
+        renderPass();
+      });
+
+      if (!code) {
+        pill.textContent = t.invalid;
+        pill.style.color = "#cf3b3b";
+        area.textContent = t.invalidMsg;
+        return;
+      }
+
+      pill.textContent = "...";
+      area.textContent = t.loading;
+      currentMember = await fetchMember(code);
+
+      if (!currentMember) {
+        pill.textContent = t.notFound;
+        pill.style.color = "#cf3b3b";
+        area.textContent = t.notFoundMsg;
+        return;
+      }
+
+      renderPass();
+    }
+
+    document.addEventListener("DOMContentLoaded", initPass);
+  </script>
+</body>
+</html>
